@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080a12;
+  --foreground: #f4f4f8;
+  --card: #10131f;
+  --card-foreground: #f4f4f8;
+  --muted: #171b2a;
+  --muted-foreground: #8b91a7;
+  --border: #252b40;
+  --primary: #8d7aff;
+  --primary-foreground: #fff;
+  --accent: #d9ff55;
+  --accent-foreground: #11140b;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist), sans-serif; }
+button { cursor: pointer; }
+::selection { background: var(--primary); color: white; }
+
+.glow { box-shadow: 0 0 0 1px rgba(141,122,255,.18), 0 18px 70px rgba(76,48,190,.18); }
+.grid-bg { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 32px 32px; }
