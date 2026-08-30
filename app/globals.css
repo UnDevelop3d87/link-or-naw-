@@ -33,10 +33,19 @@
 
 * { box-sizing: border-box; }
 html, body { min-width: 320px; max-width: 100%; overflow-x: hidden; }
+html { color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root { --background: #f7f8fc; --foreground: #171a28; --card: #ffffff; --card-foreground: #171a28; --muted: #eef0f7; --muted-foreground: #626a82; --border: #d9deec; --primary: #6654e8; --primary-foreground: #ffffff; --accent: #8fae00; --accent-foreground: #101400; }
+  html { color-scheme: light; }
+}
+@media (prefers-contrast: more) { :root { --border: #71798f; --muted-foreground: #4f566b; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-geist), sans-serif; }
 button, input, textarea { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+@media (pointer: coarse) { button, label[for] { min-height: 44px; } }
+@media (max-width: 640px) { input, textarea, button { font-size: max(1rem, 16px); } }
 button { cursor: pointer; }
 ::selection { background: var(--primary); color: white; }
 
